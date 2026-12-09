@@ -11,7 +11,11 @@ fn exec(instruction: Instruction) {
     // Write the match statement here that
     // makes the program output "hello world" in red text
     match instruction {
-	Instruction::MoveCursor { x, y } => move_cursor(x, y),
+	Instruction::MoveCursor { x, y } => {if x > 80 || y > 50 {
+	    println!("Out of range");
+	} else {
+	    move_cursor(x, y)}
+	},
 	Instruction::ClearScreen => clear_screen(),
 	Instruction::Red => set_red(),
 	Instruction::Draw(text) => println!("{text}"), //text
